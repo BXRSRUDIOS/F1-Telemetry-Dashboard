@@ -1,4 +1,5 @@
 import streamlit as st
+from ui import render_data_selector
 
 st.set_page_config(
     page_title="F1 Telemetry Dashboard",
@@ -11,7 +12,6 @@ pages = {
     "Overview": [
         st.Page("pages/home.py", title="Home", icon="🏠", default=True),
         st.Page("pages/season_overview.py", title="Season Overview", icon="📅"),
-        st.Page("pages/event_explorer.py", title="Event Explorer", icon="🗓️"),
     ],
     "Race": [
         st.Page("pages/race_results.py", title="Race Results", icon="🏆"),
@@ -30,6 +30,6 @@ pages = {
     ],
 }
 
-navigation = st.navigation(pages, position="top")
-
+navigation = st.navigation(pages, position="sidebar")
+render_data_selector()
 navigation.run()
