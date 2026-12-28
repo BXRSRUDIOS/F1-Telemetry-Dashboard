@@ -1,1 +1,3 @@
 tif1
+streamlit
+plotly
